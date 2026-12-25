@@ -37,7 +37,7 @@ export function GuestStory() {
             {/* Only the neighbours are loaded ahead, the rest waits until the reader gets there. */}
             {guests.map((g, i) => (
               <div key={g.name} aria-hidden={i !== at} className={`absolute inset-0 ${shown(i)}`}>
-                {Math.abs(i - at) < 2 && <Photo name={g.photo} alt={g.alt} sizes="(width >= 1024px) 660px, 110vw" className={i === 0 ? "origin-top max-lg:object-top lg:origin-center lg:scale-[1.137]" : ""} />}
+                {Math.abs(i - at) < 2 && <Photo name={g.photo} alt={g.alt} sizes="(width >= 1024px) 660px, 110vw" className={i === 0 ? "object-top" : ""} />}
               </div>
             ))}
           </div>
