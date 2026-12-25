@@ -30,7 +30,7 @@ export const faqGroups: { id: string; title: string; kanji: string; items: Faq[]
     items: [
       homeFaq[4],
       { q: "Is breakfast included?", a: "Yes, in every room. You choose between grilled fish, rice and miso, or eggs and sourdough. Kaiseki dinner is extra, at ¥14,000 a person." },
-      { q: "Do I have to sleep on the floor?", a: "Nearly. Our futons lie on low cedar bases, about as high as a step. If you need a higher bed, tell us before you come and we will raise it." },
+      { q: "Do I have to sleep on the floor?", a: "Nearly. Our futons lie on low cedar bases, about as high as a step. If you want a normal mattress, choose a fir tree double. In the other rooms we can raise the bed, if you tell us before you come." },
       { q: "When can I check in and out?", a: "Rooms are ready from 15:00 and yours until 11:00. On both days you can use the lockers, the onsen and the drying room for as long as you like." },
       { q: "I have a tattoo. Can I use the onsen?", a: "Yes. Small tattoos are fine in our shared baths. For large ones we ask you to use the private bath, which is free for house guests. Other places have other rules, so always ask." },
       { q: "Is there a tax on top of the price?", a: "Consumption tax is included in our prices. Since 1 June 2026 Nagano has an accommodation tax, and Hakuba village sets its own rates, which depend on the price of the room. It is charged per person and night, and paid at the hotel." },

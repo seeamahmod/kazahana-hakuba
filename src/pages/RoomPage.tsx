@@ -2,15 +2,19 @@ import { useParams } from "react-router-dom";
 import { CheckIcon } from "../components/icons";
 import { Photo } from "../components/Photo";
 import { PlanDrawing } from "../components/PlanDrawing";
-import { RoomRows } from "../components/RoomRows";
+import { useRoomRows } from "../components/RoomRows";
 import { Button, Eyebrow, SampleNote, TextLink } from "../components/ui";
-import { roomBySlug } from "../data/rooms";
+import { roomBySlug, type Room } from "../data/rooms";
 import { yen } from "../lib/format";
 import { NotFound } from "./NotFound";
 
 export function RoomPage() {
   const room = roomBySlug(useParams().slug);
-  if (!room) return <NotFound />;
+  return room ? <Details key={room.slug} room={room} /> : <NotFound />;
+}
+
+function Details({ room }: { room: Room }) {
+  const { rows, arrows } = useRoomRows(room.slug);
 
   return (
     <>
@@ -27,7 +31,7 @@ export function RoomPage() {
             <div className="flex flex-col gap-6">
               <h1 className="font-display text-[3rem] leading-[0.95] font-semibold uppercase lg:text-[3.5rem]">{room.name}</h1>
               <dl className="grid grid-cols-3 border-y border-ridge py-5">
-                {[[room.size, "m²"], [room.guests, "guests"], [room.count, "rooms"]].map(([n, u]) => (
+                {[[room.size, "m²"], [room.guests, room.guests === 1 ? "guest" : "guests"], [room.count, room.count === 1 ? "room" : "rooms"]].map(([n, u]) => (
                   <div key={u} className="flex flex-col-reverse gap-1">
                     <dt className="t-small text-mist">{u}</dt>
                     <dd className="t-mid">{n}</dd>
@@ -115,10 +119,13 @@ export function RoomPage() {
             <p className="font-medium">{room.think}</p>
             <SampleNote>Sample prices for a concept. Peak nights are 26 December to 5 January and Fridays and Saturdays in February.</SampleNote>
           </div>
-          <div className="flex flex-col gap-6">
+          <div className="flex min-w-0 flex-col gap-6">
             <Eyebrow>Or look at</Eyebrow>
-            <h2 className="t-h2">The other two</h2>
-            <RoomRows except={room.slug} />
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="t-h2">The other seven</h2>
+              {arrows}
+            </div>
+            {rows}
           </div>
         </div>
       </section>

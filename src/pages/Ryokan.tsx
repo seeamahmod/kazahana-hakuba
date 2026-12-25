@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { PageHead, SectionHead } from "../components/PageHead";
 import { Photo } from "../components/Photo";
+import { RoomTable } from "../components/RoomTable";
 import { Button, Eyebrow, SampleNote, TextLink } from "../components/ui";
 import { roomMeta, rooms } from "../data/rooms";
 import { yen } from "../lib/format";
+
+/** The first rooms get a wide card each, the others share two rows. */
+const WIDE = 3;
 
 const day: [string, string, string][] = [
   ["06:00", "The baths open", "Steam, dark sky, nobody talks. The best hour in the house."],
@@ -22,7 +26,7 @@ export const Ryokan = () => (
     </PageHead>
 
     <section aria-label="Rooms" className="wrap flex flex-col gap-4 pb-18 md:gap-6 lg:pb-32">
-      {rooms.map((r, i) => (
+      {rooms.slice(0, WIDE).map((r, i) => (
         <article key={r.slug} data-reveal className="group relative grid overflow-hidden rounded-tile bg-white lg:h-120 lg:grid-cols-12">
           <div className={`relative h-72 overflow-hidden bg-mist md:h-96 lg:h-full ${i === 1 ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}`}>
             <Photo priority={i === 0} name={r.photo} alt={r.photoAlt} sizes="(width >= 1366px) 770px, (width >= 1024px) 58vw, 100vw" className="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.03]" />
@@ -48,45 +52,42 @@ export const Ryokan = () => (
           </div>
         </article>
       ))}
+      <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
+        {rooms.slice(WIDE).map((r, i) => (
+          <li key={r.slug} data-reveal className={`group relative flex flex-col overflow-hidden rounded-tile bg-white ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "md:max-lg:col-span-2" : ""}`}>
+            <div className={`relative h-72 overflow-hidden bg-mist ${i < 2 ? "lg:h-90" : ""} ${i === 4 ? "md:max-lg:h-96" : ""}`}>
+              <Photo name={r.photo} alt={r.photoAlt} sizes={`(width >= 1024px) ${i < 2 ? 660 : 440}px, (width >= 768px) ${i === 4 ? 100 : 50}vw, 100vw`} className="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.03]" />
+            </div>
+            <div className="flex grow flex-col justify-between gap-8 p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-6">
+                <div className="flex flex-col gap-4">
+                  <p className="t-meta text-slate">{roomMeta(r)}</p>
+                  <h2 className="t-h3">
+                    <Link to={`/ryokan/${r.slug}`} className="after:absolute after:inset-0">{r.name}</Link>
+                  </h2>
+                  <p className="max-w-90 text-slate">{r.short}</p>
+                </div>
+                <span lang="ja" aria-hidden="true" className="font-mincho text-[4rem] leading-none text-shu">{r.kanji}</span>
+              </div>
+              <div className="flex flex-wrap items-end justify-between gap-4 border-t border-frost pt-6">
+                <p className="flex flex-col gap-1">
+                  <span className="t-small text-slate">from, per night</span>
+                  <span className="t-mid">{yen(r.rate)}</span>
+                </p>
+                <p className="t-small text-slate">{r.count} of our 24 rooms</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section aria-labelledby="compare" className="section-y bg-white">
       <div className="wrap">
-        <SectionHead id="compare" eyebrow="Side by side" title="Three rooms on one page">
+        <SectionHead id="compare" eyebrow="Side by side" title="Eight rooms on one page">
           <p>Peak nights are 26 December to 5 January and Fridays and Saturdays in February.</p>
         </SectionHead>
-        <div className="no-bar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0" tabIndex={0} role="group" aria-label="Room comparison">
-          <table className="w-full min-w-170 table-fixed text-left">
-            <thead>
-              <tr>
-                <td className="w-40" />
-                {rooms.map((r) => (
-                  <th key={r.slug} scope="col" className="t-card pr-6 pb-5 align-bottom">
-                    {r.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["Size", ...rooms.map((r) => `${r.size} m²`)],
-                ["Guests", ...rooms.map((r) => `Up to ${r.guests}`)],
-                ...rooms[0].facts.map(([k], n) => [k, ...rooms.map((r) => r.facts[n][1])]),
-                ["Winter, from", ...rooms.map((r) => yen(r.rate))],
-                ["Peak nights", ...rooms.map((r) => yen(r.peak))],
-                ["June to October", ...rooms.map((r) => yen(r.summer))],
-                ["Good for", ...rooms.map((r) => r.goodFor)],
-              ].map(([k, ...cells]) => (
-                <tr key={k} className="border-t border-frost">
-                  <th scope="row" className="py-3.5 pr-4 align-top font-normal text-slate">{k}</th>
-                  {cells.map((c, n) => (
-                    <td key={n} className="py-3.5 pr-6 align-top font-medium">{c}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RoomTable />
         <div className="pt-8">
           <SampleNote>Sample rooms and sample prices. Consumption tax is included. Hakuba's accommodation tax would come on top, per person and night, and depends on the room price.</SampleNote>
         </div>

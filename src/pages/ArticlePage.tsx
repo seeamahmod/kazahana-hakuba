@@ -60,7 +60,7 @@ export function ArticlePage() {
             <p className="t-lead max-w-180 text-[1.5rem] text-slate">{a.lead}</p>
             <p className="t-small text-slate"><time dateTime={a.date}>{longDate(a.date)}</time> · Kazahana house notes</p>
           </div>
-          <div className="relative h-90 overflow-hidden rounded-t-tile bg-mist lg:h-auto lg:min-h-150">
+          <div className="relative h-90 overflow-hidden rounded-t-tile bg-mist sm:h-120 lg:h-auto lg:min-h-150">
             <Photo priority name={a.photo} alt={a.alt} sizes="(width >= 1024px) 488px, 100vw" />
           </div>
         </div>
@@ -89,7 +89,7 @@ export function ArticlePage() {
           <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
             {more.map((m) => (
               <li key={m.slug}>
-                <Link to={`/journal/${m.slug}`} className="group grid h-full grid-cols-[6.5rem_minmax(0,1fr)] overflow-hidden rounded-tile bg-white sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[7rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)]">
+                <Link to={`/journal/${m.slug}`} className="group grid h-full grid-cols-[6.5rem_minmax(0,1fr)] overflow-hidden rounded-tile bg-white sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)]">
                   <span className="relative min-h-44 bg-mist"><Photo name={m.photo} alt="" sizes="192px" /></span>
                   <span className="flex flex-col justify-between gap-6 p-5 sm:p-7">
                     <span className="t-small text-slate">{m.topic} · {m.minutes} min</span>

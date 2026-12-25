@@ -37,7 +37,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
  * Scroll effects, set with data attributes:
  *   data-reveal, data-stagger          fade and rise once (CSS)
  *   data-brush, data-snowfill, data-stake   start their own CSS animation once half in view
- *   data-drift="0.8"                   photo moves slower than its frame ([parallax n] in the design)
+ *   data-drift="0.8"                   photo (or the data-layer with several photos) moves slower than its frame ([parallax n] in the design)
  *   data-float="0.8"                   small card drifts against the page
  *   data-settle                        photo scales down to rest ([scale-on-scroll])
  */
@@ -68,8 +68,9 @@ const scrubbed = (trigger: Element, start = "top bottom", end = "bottom top") =>
 
 function linkToScroll(root: HTMLElement) {
   each(root, "[data-drift]", (frame) => {
-    const img = frame.querySelector("img");
-    if (!img) return;
+    const img = frame.querySelector("[data-layer]") ?? frame.querySelector("img");
+    // A photo held at its top edge stays still: it has nothing above it to move into view.
+    if (!img || getComputedStyle(img).transformOrigin.endsWith(" 0px")) return;
     const travel = (1 - Number(frame.dataset.drift)) * 30;
     gsap.set(img, { scale: 1 + (travel * 2) / 100 });
     gsap.fromTo(img, { yPercent: -travel }, { yPercent: travel, ease: "none", scrollTrigger: scrubbed(frame) });

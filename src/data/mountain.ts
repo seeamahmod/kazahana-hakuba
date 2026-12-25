@@ -143,5 +143,8 @@ export const lifts: Lift[] = [
   { name: "Top Station Pair", face: "kita", type: "2 seat chair", from: 1690, to: 1840, minutes: 4, hours: "09:00 to 15:00", open: false, note: "Wind hold", line: [560, 178, 606, 104] },
 ];
 
+/** Runs of two kilometres and more, as counted on the home page and in the filter of the trail map. */
+export const LONG = 2000;
+
 export const levelCount = (level: Level, face?: FaceId) => runs.filter((r) => r.level === level && (!face || r.face === face)).length;
 export const liftsOpen = lifts.filter((l) => l.open).length;

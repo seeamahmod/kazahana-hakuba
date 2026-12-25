@@ -4,7 +4,7 @@ import { CloseIcon } from "../components/icons";
 import { LevelMark } from "../components/LevelMark";
 import { SampleNote, Eyebrow, Tategaki, TextLink } from "../components/ui";
 import { TrailMap } from "../components/TrailMap";
-import { faces, levelCount, levels, runs, type FaceId, type Level } from "../data/mountain";
+import { faces, levelCount, levels, LONG, runs, type FaceId, type Level } from "../data/mountain";
 
 const chip = "flex min-h-11 items-center gap-2 rounded-chip border px-4 font-medium transition-colors duration-300";
 const chipOn = "border-ink bg-ink text-white";
@@ -15,6 +15,8 @@ export function TrailMapPage() {
   const [level, setLevel] = useState<Level[]>([]);
   const [face, setFace] = useState<FaceId | null>(null);
   const [night, setNight] = useState(false);
+  const [natural, setNatural] = useState(false);
+  const [long, setLong] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const list = useRef<HTMLUListElement>(null);
 
@@ -22,12 +24,16 @@ export function TrailMapPage() {
   useEffect(() => {
     const f = faces.find((x) => x.id === params.get("face"));
     setFace(f?.id ?? null);
+    const l = levels.find((x) => x.id === params.get("level"));
+    setLevel(l ? [l.id] : []);
     setNight(params.get("night") === "1");
+    setNatural(params.get("snow") === "natural");
+    setLong(params.get("long") === "1");
   }, [params]);
 
-  const shown = runs.filter((r) => (!level.length || level.includes(r.level)) && (!face || r.face === face) && (!night || r.night));
+  const shown = runs.filter((r) => (!level.length || level.includes(r.level)) && (!face || r.face === face) && (!night || r.night) && (!natural || !r.groomed) && (!long || r.length >= LONG));
   const picked = runs.find((r) => r.no === active);
-  const filtered = level.length > 0 || face !== null || night;
+  const filtered = level.length > 0 || face !== null || night || natural || long;
 
   useEffect(() => {
     if (active && !shown.some((r) => r.no === active)) setActive(null);
@@ -43,6 +49,8 @@ export function TrailMapPage() {
     setLevel([]);
     setFace(null);
     setNight(false);
+    setNatural(false);
+    setLong(false);
     if (params.size) setParams({}, { replace: true, preventScrollReset: true });
   };
 
@@ -76,9 +84,15 @@ export function TrailMapPage() {
               {f.name}
             </button>
           ))}
-          <button type="button" aria-pressed={night} onClick={() => setNight(!night)} className={`${chip} ${night ? chipOn : chipOff}`}>
-            Night
-          </button>
+          {[
+            { label: "Night", on: night, set: setNight },
+            { label: "Natural snow", on: natural, set: setNatural },
+            { label: "2 km and more", on: long, set: setLong },
+          ].map((f) => (
+            <button key={f.label} type="button" aria-pressed={f.on} onClick={() => f.set(!f.on)} className={`${chip} ${f.on ? chipOn : chipOff}`}>
+              {f.label}
+            </button>
+          ))}
           {filtered && (
             <button type="button" onClick={clear} className="flex min-h-11 items-center gap-1.5 px-2 font-medium text-shu-deep">
               <CloseIcon size={16} />
