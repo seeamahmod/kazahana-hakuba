@@ -10,8 +10,8 @@ const figures = [
 export const GuestStory = () => (
   <section data-section="08" aria-labelledby="guest-title" className="section-y">
     <div className="wrap grid items-center gap-10 lg:grid-cols-[30.5rem_minmax(0,1fr)] lg:gap-24">
-      <div data-drift="0.6" className="relative h-105 overflow-hidden rounded-tile bg-mist lg:h-146">
-        <Photo name="elena" alt="Elena Marsh smiling in a cream hat and jacket in front of snowy peaks" sizes="(width >= 1024px) 660px, 110vw" className="scale-[1.137]" />
+      <div data-drift="0.6" className="relative h-105 overflow-hidden rounded-tile bg-mist md:h-150 lg:h-146">
+        <Photo name="elena" alt="Elena Marsh smiling in a cream hat and jacket in front of snowy peaks" sizes="(width >= 1024px) 660px, 110vw" className="origin-top max-lg:object-top lg:origin-center lg:scale-[1.137]" />
       </div>
       <figure className="flex flex-col gap-8 lg:gap-10">
         <h2 id="guest-title">

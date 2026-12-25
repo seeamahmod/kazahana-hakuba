@@ -13,7 +13,7 @@ export const Packages = () => (
         <article key={p.slug} id={p.slug} className="overflow-hidden rounded-tile bg-white">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_24rem]">
             <div data-drift="0.85" className="relative h-64 overflow-hidden bg-mist md:h-90 lg:h-auto">
-              <Photo priority={i === 0} name={p.photo} alt={p.alt} sizes="(width >= 1024px) 440px, 110vw" className={p.photo === "kids-ski" ? "object-[50%_60%]" : ""} />
+              <Photo priority={i === 0} name={p.photo} alt={p.alt} sizes="(width >= 1024px) 440px, 110vw" />
             </div>
             <div className="flex flex-col gap-5 p-6 sm:p-10">
               <div className="flex items-start justify-between gap-6">

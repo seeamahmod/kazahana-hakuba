@@ -16,6 +16,7 @@ export function Photo({ name, alt, sizes, className = "", priority = false }: Pr
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "auto" : "async"}
       fetchPriority={priority ? "high" : undefined}
+      style={p.focus ? { objectPosition: p.focus } : undefined}
       className={`absolute inset-0 size-full object-cover ${className}`}
     />
   );

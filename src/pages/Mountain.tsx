@@ -78,7 +78,7 @@ export const Mountain = () => (
                   <TextLink to={`/trail-map?face=${f.id}`}>{`Runs on the ${f.name}`}</TextLink>
                 </div>
                 <div className="relative h-64 overflow-hidden rounded-tile bg-mist md:col-start-3 md:row-span-2 md:row-start-1 md:h-full md:min-h-64 lg:col-start-auto lg:row-auto">
-                  <Photo name={photo} alt={alt} sizes="(width >= 768px) 384px, 100vw" />
+                  <Photo name={photo} alt={alt} sizes="(width >= 768px) 384px, 100vw" className={photo === "groomed-piste" ? "object-top" : photo === "birch-trees" ? "object-[50%_62%]" : ""} />
                 </div>
               </article>
             );

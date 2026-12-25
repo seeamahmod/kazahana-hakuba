@@ -27,7 +27,7 @@ export const Hero = () => (
       </div>
       <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div data-ledge data-settle className="relative h-105 overflow-hidden rounded-tile bg-mist md:col-span-2 md:h-140 lg:col-span-1 lg:row-span-2 lg:h-auto">
-          <Photo priority name="hero-ridge" alt="Skier in deep powder above the snow covered peaks of the Northern Alps" sizes="(width >= 1366px) 1030px, (width >= 1024px) 62vw, 100vw" />
+          <Photo priority name="hero-ridge" alt="Skier in deep powder above the snow covered peaks of the Northern Alps" sizes="(width >= 1366px) 1030px, (width >= 1024px) 62vw, 100vw" className="max-sm:object-[78%_50%]" />
           <p data-float="0.8" className="absolute bottom-4 left-4 flex items-center gap-2 rounded-chip bg-white py-2.5 pr-4 pl-3 text-sm leading-[1.143] font-medium lg:bottom-7.25 lg:left-6">
             <PinIcon className="text-shu" />
             Happo ridge · 1,840 m top station

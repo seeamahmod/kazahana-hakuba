@@ -30,7 +30,7 @@ export const Journal = () => {
               </span>
             </span>
           </span>
-          <span className="relative min-h-80 overflow-hidden lg:min-h-150">
+          <span className="relative min-h-80 overflow-hidden md:min-h-120 lg:min-h-150">
             <Photo priority name={lead.photo} alt={lead.alt} sizes="(width >= 1024px) 650px, 100vw" className="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.03]" />
             <Tategaki className="absolute top-8 right-8 text-[2.5rem] text-white">{lead.kanji}</Tategaki>
           </span>

@@ -62,7 +62,7 @@ export function SkiSchool() {
             </div>
           </div>
           <div className="relative min-h-90 bg-mist">
-            <Photo priority name="kids-ski" alt="Three children in bright ski clothes looking out over the mountains" sizes="(width >= 1024px) 488px, 100vw" className="object-[50%_62%]" />
+            <Photo priority name="kids-ski" alt="Three children in bright ski clothes looking out over the mountains" sizes="(width >= 1024px) 488px, 100vw" />
           </div>
         </div>
       </section>
